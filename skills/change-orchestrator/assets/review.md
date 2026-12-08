@@ -3,13 +3,14 @@
 ## 范围与版本
 
 - 本次问题与需求/设计位置：
-- 实际 executed_base / validated_at：
-- 最终 effective_base / effective_through 与保留依据：
+- 实际 `executed_base` / `validated_at`：
+- 最终 `effective_base` / `effective_through` 与保留依据：
+- 整体结论（`Approved` / `Changes Requested` / `Blocked (Inconclusive)`）：
 
 ## 审查结果
 
-<!-- 按实际执行追加；多个问题可共用证据，每个结论仍有依据。身份、自检/独立性质与模式需明确。
-不为所有能力生成空行，不把 pending 写成缺陷；必要证据缺失写 inconclusive。 -->
+<!-- 按实际执行追加；多个问题可共用原始证据，每个结论仍有独立依据与 locator。身份、自检/独立性质与模式需明确。
+不为所有能力生成空行，不把 pending 写成缺陷；必要观察缺失必须写 inconclusive 并阻断 Approved，不得降级为非阻塞备注。 -->
 
 | 问题 / 要求 | 能力、执行者与模式 | 判断 | 决定性证据 / 限制 |
 |---|---|---|---|
