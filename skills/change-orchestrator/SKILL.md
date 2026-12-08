@@ -22,9 +22,9 @@ description: "用户点名 $change-orchestrator，要求按原流程实施已通
 
 按 [workflow 审查阶段](../../docs/development/change-workflow.md#阶段-4selected-validation-gates) 保持本生命周期底线，按 unit 已划分的审查编组和 [能力组合](../../docs/development/skill-composition.md) 派发（新增影响时按需调整编组）。代码正确性、实现覆盖与 delta 校对一次完成；专项按影响组合，不按能力逐行拆 Agent。
 
-真实旅程需要启动服务时，由主 Agent 按[项目规则与环境](../../docs/development/project.md)集中准备隔离现场，交接运行入口、版本、授权与场景增量。共享有效构建和证据，必要观察仍由独立执行者判断。
+真实旅程、前端体验或运行时 Context 审查需要启动服务或运行产物时，由主 Agent 按[项目规则与环境](../../docs/development/project.md)集中准备隔离现场，交接活着的运行入口、版本、授权、配置清单、原始日志/轨迹/截图路径与场景增量。**在所有依赖该现场或运行产物的独立审查者完成观察并收口前，禁止停服或删除临时运行目录**，也不对需要实测活栈的审查者施加“仅只读看源码”限制。共享有效构建和原始产物，不以作者成功摘要替代独立观察。
 
-读取 [审查输入与收口](references/validation.md) 后对冻结版本派发；执行者只返回结论或写 caller 指定的独占结果位置，由 owner 串行归集 `review.md`。判真实际问题，主 Agent 批量修复后一次复验失效判断。检查尚在执行记 pending，不能为等待另一份报告再制造 findings 或复审。
+派发前必须读取 [审查输入与收口](references/validation.md) 后对冻结版本派发，要求审查者按三态裁决返回（`Approved` / `Changes Requested` / `Blocked (Inconclusive)`）；执行者只返回结论或写 caller 指定的独占结果位置，由 owner 串行归集 `review.md`。任何未关闭的 `fail` 或 `inconclusive` 均阻断 `Approved` 与归档。判真实际问题，主 Agent 批量修复后一次复验失效判断（含受影响的运行时/旅程/Context 证据，不得沿用修复前已失效的 E2E 摘要）。检查尚在执行记 pending，不能为等待另一份报告再制造 findings 或复审。
 
 ## 交付与恢复
 
