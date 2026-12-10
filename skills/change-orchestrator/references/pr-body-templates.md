@@ -24,4 +24,4 @@
 <相关测试与 CI；必要未验证项；delta 归并目标或 no spec delta>
 ```
 
-只列实际存在的文档；lite 删除设计链接，不为省略角色写 skipped 行。Related Issues 只引用真实关联并按实际范围决定 Closes/Refs；实现层退出标准由 review 的覆盖结论和证据承接，不把未审查责任留给 PR 模板中的人。PR body 不含秘密、本机原始日志或未发生的验证。
+关键旅程录屏不写进 PR，随最终回复交给 owner。只列实际存在的文档；lite 删除设计链接，不为省略角色写 skipped 行。Related Issues 只引用真实关联并按实际范围决定 Closes/Refs；实现层退出标准由 review 的覆盖结论和证据承接，不把未审查责任留给 PR 模板中的人。PR body 不含秘密、本机原始日志或未发生的验证。
