@@ -30,7 +30,7 @@ description: "用户点名 $change-orchestrator，要求按原流程实施已通
 
 沿 [分支规则](../../docs/development/change-workflow.md#开发基线与-pr-目标)确定的基线/交付分支按 change-workflow 完成 final sync 与门禁有效性判断、delta 校正及适用的 corrected-delta 核对（可并入静态审查，无 delta 不空跑）、canonical 归并、项目要求的本地检查、完整 archive 及约定交付。使用远端评审时读 [PR 模板](references/pr-body-templates.md)。有真实 Promotion Candidates 才归并到唯一权威位置，不强制生产新知识。
 
-改动适用[关键旅程录屏](../../docs/development/change-workflow.md#关键旅程录屏)时，由主 Agent 在最终受审版本按[录屏方法](../product-journey-review/references/journey-recording.md)录制并自看，修复改变所录行为则重录；录屏随 PR 与最终输出交付，不替代独立审查观察。
+改动适用[关键旅程录屏](../../docs/development/change-workflow.md#关键旅程录屏)时，由主 Agent 在最终受审版本按[录屏方法](../product-journey-review/references/journey-recording.md)录制并自看，修复改变所录行为则重录；录屏随最终输出交给 owner，不写进 PR，不替代独立审查观察。
 
 用户明确要求仅推送试验分支或暂不 PR 时只完成授权交付，尚待试验的 unit 保持 active，后续依据明确的交付约定继续。
 
