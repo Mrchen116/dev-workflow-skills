@@ -22,6 +22,8 @@ description: "Full unit 首文档已定稿，需要对齐技术方案、delta-sp
 
 在已有 design 中按 [能力组合](../../docs/development/skill-composition.md) 写明审查编组、本次问题、能力/阶段、证据方法及共享定位；设计审查检查遗漏与不必要拆组。选择与实际影响相称，共享材料或运行现场的问题归入同一编组，不固定能力或 Agent 数。**凡改动新增/修改工具语义或返回状态字段、模型可读状态与通知、行为引导 Skill 或 Prompt 决策逻辑，或引入跨进程用户旅程、容器镜像/安装包等真实交付载体，必须在审查安排与 Runbook 中纳入对应的 `agent-context-review` / `product-journey-review` 及真实模型或真实产物端到端证据方法，不得提前降级为仅看 diff、单测、受控桩或内部 RPC 驱动。**
 
+按 [关键旅程录屏](../../docs/development/change-workflow.md#关键旅程录屏) 判断本次是否需要交付录屏，在审查安排中写明要录的旅程/Scenario、平台与视口、是否前后对照，或不录的依据。
+
 模块接口、职责或测试边界需要设计时可用 [codebase-design](../codebase-design/SKILL.md)；普通配置、文案或局部实现不必调用。
 
 ## Gate 2 与交付
