@@ -10,7 +10,7 @@
 
 使用 [review 模板](../assets/review.md)，删除不适用占位；各能力返回自身判断，owner 串行归集并保留执行者和原结论。只有被派发独占报告范围时 reviewer 才直接写；不要求审查者提交、rebase 或 push 报告，不让并行任务争抢同一文件。
 
-审查编组的整体裁决采用三态：**`Approved`**、**`Changes Requested`**、**`Blocked (Inconclusive)`**；派发方不得用二元选项（仅 `Approved / Changes Requested`）迫使审查者把缺失的必要观察降级为非阻塞 `WARNING` 或交付备注。
+审查编组的整体裁决采用三态：**`Approved`**、**`Changes Requested`**、**`Blocked (Inconclusive)`**；派发方不得用二元选项（仅 `Approved / Changes Requested`）迫使审查者把缺失的必要观察降级为非阻塞 `WARNING` 或交付备注。**当派发提示词误用二元模板或附加 `read-only` 限制时，独立审查者必须优先服从能力 skill 返回 `Blocked (Inconclusive)`，严禁将缺失的真实模型/运行时观察降级为括号备注后给出 `pass`。**
 
 每个问题有版本/范围、判断、决定性证据及限制。一个缺陷只维护一个 ID，其他能力引用；修复者追加 resolution，独立复验者提供关闭依据。聚合输出不得把未验证改成通过，或把作者自检改成独立审查。
 
@@ -26,7 +26,7 @@
 
 主 Agent 判真并合并同因问题，记录 pre_fix_head 后集中修复，不新派或唤醒修复 worker。独立复验只检查实际变化与必要关联；若反馈说明原判据或整体体验有误，重新检查受影响判断，不能只清掉旧 findings。
 
-可信测试/构建/运行证据可共享，必要关键条件仍独立观察。记录版本、方法、结果与 locator。Context 审查须有审查者按 [agent-context-review](../../agent-context-review/SKILL.md) 亲自读取实际输入的记录；只有作者自测或测试通过摘要时记 inconclusive，不能归集成独立专项通过。代码未变只能证明对象未变，不能把从未观察的体验变成 pass。格式、报告或无关集成增量不触发唤醒；owner 记录 retained 依据。
+可信测试/构建/运行证据可共享，必要关键条件仍独立观察。记录版本、方法、结果与 locator。Context 审查须有审查者按 [agent-context-review](../../agent-context-review/SKILL.md) 亲自读取实际输入的记录，凡新增/修改工具语义、模型可读状态字段、行为引导 Skill 或 Prompt 决策逻辑，默认须具备代表性真实模型端到端交互证据（不得以静态源码、单测投影或脚本直调内部 RPC 桩替代）；只有作者自测或测试通过摘要时记 inconclusive，不能归集成独立专项通过。代码未变只能证明对象未变，不能把从未观察的体验变成 pass。格式、报告或无关集成增量不触发唤醒；owner 记录 retained 依据。
 
 需求/关键设计变化交回 author；权限、持久化、迁移、协议、跨进程、共享运行时或并发变化可能使整条链失效，按影响扩大。final sync 和冲突解决同样判断范围；保留原 `executed_base` / `validated_at`，另记最终 `effective_base` / `effective_through`。
 
