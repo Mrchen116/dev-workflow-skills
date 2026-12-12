@@ -24,3 +24,5 @@ description: "用户明确选择快速开发或事后补 unit，已有实现且�
 用户验收、首文档/as-built design、code review、项目要求的本地检查和 canonical 归并均完成后，按 [change-workflow](../../docs/development/change-workflow.md) 完整归档。基线与适用的远端评审目标 按 [分支规则](../../docs/development/change-workflow.md#开发基线与-pr-目标)确定，交付做到当前授权范围；阻塞时留下事实、未完成项与恢复入口。
 
 按 [worktree 保留与清理规则](../../docs/development/change-workflow.md#pr-合入后的-worktree-清理) 保留或清理开发 worktree，并核实结果。验证结束按 [测试资源回收](../../docs/development/project.md#隔离运行与资源回收) 回收本轮资源并核实；例外保留须交代 owner 和回收触发。最终回复说明 worktree 保留/清理状态。
+
+收尾同步时按 [change-merge 的集成检查](../change-merge/SKILL.md#集成检查) 核对双方业务保证。另有合入授权时由该 skill 执行合入。

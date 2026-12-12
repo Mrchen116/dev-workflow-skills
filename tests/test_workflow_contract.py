@@ -99,3 +99,22 @@ def test_real_e2e_evidence_and_reviewer_precedence_contract() -> None:
 
     context_eng = _read("docs/development/agent-context-engineering.md")
     assert "不能自我归类为“确定性装配”而以受控 stub 或单测投影豁免" in context_eng
+
+
+def test_merge_review_is_reachable_from_delivery_and_later_handoffs():
+    import re
+
+    merge = _ROOT / "skills/change-merge/SKILL.md"
+    review = _ROOT / "skills/change-code-review/SKILL.md"
+    sources = [
+        _ROOT / "docs/development/change-workflow.md",
+        _ROOT / "skills/change-orchestrator/references/validation.md",
+        *(_ROOT / "skills" / name / "SKILL.md" for name in (
+            "dev-workflow", "change-orchestrator", "change-orchestrator-simple", "change-fast-close",
+        )),
+    ]
+    for source in [*sources, merge]:
+        expected = review if source == merge else merge
+        links = re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", source.read_text())
+        assert expected.is_file()
+        assert expected in {(source.parent / link).resolve() for link in links}, source

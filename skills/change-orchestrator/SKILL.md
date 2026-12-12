@@ -37,3 +37,5 @@ description: "用户点名 $change-orchestrator，要求按原流程实施已通
 按 [worktree 保留与清理规则](../../docs/development/change-workflow.md#pr-合入后的-worktree-清理) 保留或清理开发 worktree，并核实结果。验证结束按 [测试资源回收](../../docs/development/project.md#隔离运行与资源回收) 回收本轮资源并核实；例外保留须交代 owner 和回收触发；阻塞时保留恢复证据并停掉自己启动的进程。milestone 临时现场仍由 worker 在集成后清理。未经授权不 merge。
 
 开放 PR 恢复和现场规则见 [recovery](references/recovery.md)；在 Codex 派发且需工具适配时读 [execution notes](references/codex-execution-notes.md)。输出最终 head、有效门禁摘要、关键旅程录屏位置（或不适用依据）、worktree 保留/清理状态和残留事项。存在 PR 或合并请求时报告链接和必需检查的状态。
+
+收尾同步时按 [change-merge 的集成检查](../change-merge/SKILL.md#集成检查) 核对双方业务保证。另有合入授权时由该 skill 执行合入。
