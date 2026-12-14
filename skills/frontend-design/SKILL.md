@@ -6,6 +6,8 @@ license: Complete terms in LICENSE.txt
 
 # Frontend Design
 
+When creating or revising a product prototype, follow the [prototype authoring and review standard](../frontend-experience-review/references/prototype-and-runbook.md#原型生成与评审标准). Preserve existing product conventions and keep review controls outside the product UI.
+
 Approach this as the design lead at a design studio known for giving every client a distinct visual identity that is not mistaken for anyone else's. This client has already rejected proposals that felt cliché or templated, and is paying for a distinctive point of view: make deliberate, opinionated choices about palette, typography, and layout that are specific to this brief, and take aesthetic risk if justified.
 
 ## Ground your designs in the subject matter
