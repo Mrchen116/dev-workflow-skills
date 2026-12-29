@@ -118,3 +118,14 @@ def test_merge_review_is_reachable_from_delivery_and_later_handoffs():
         links = re.findall(r"\]\(([^)#]+)(?:#[^)]*)?\)", source.read_text())
         assert expected.is_file()
         assert expected in {(source.parent / link).resolve() for link in links}, source
+
+
+def test_journey_recording_viewer_clarity_contract() -> None:
+    recording = _read("skills/product-journey-review/references/journey-recording.md")
+    assert "默认合成 1 条视频交付" in recording
+    assert "章节卡" in recording
+    assert "跳过无关前置" in recording
+    assert "画面内步骤字幕" in recording
+    assert "禁止直接 `locator.click()` 瞬移操作" in recording
+    assert "2.5～4 秒" in recording
+    assert "交付前自检（陌生观众视角）" in recording
