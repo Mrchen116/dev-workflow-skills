@@ -7,6 +7,7 @@
 ```text
 docs/changes/
 ├── README.md
+├── ids/                     # 可选；全局数字编号登记 (<id>.md)，用 Git 冲突防并发撞号
 ├── <unit-dir>/              # active / paused：仍可能继续推进
 ├── retired/
 │   └── <unit-dir>/          # 未完成，但已经明确不会按原方案继续
@@ -46,13 +47,21 @@ docs/changes/
 
 示例：`feat-104-chat-mention-picker`、`bugfix-123-session-leak`。
 
-新建 unit 前核对本地修改和编号，并按 [分支规则](../development/change-workflow.md#开发基线与-pr-目标)确定基线。项目使用远端时，fetch 约定的上游并核对目标分支中的 unit。取号时保持工作目录为业务仓根，从实际加载的 [change-spec-author](../../skills/change-spec-author/SKILL.md) 路径定位脚本：
+新建 unit 前核对本地修改和编号，并按 [分支规则](../development/change-workflow.md#开发基线与-pr-目标)确定基线。项目使用远端时，fetch 约定的上游并核对目标分支中的 unit。取号并建目录时保持工作目录为目标 worktree/业务仓根，从实际加载的 [change-spec-author](../../skills/change-spec-author/SKILL.md) 路径运行一次脚本：
 
 ```bash
-python3 "<change-spec-author 的实际目录>/scripts/next_unit_id.py" <type>
+python3 "<change-spec-author 的实际目录>/scripts/next_unit_id.py" <type> <short-desc>
 ```
 
-脚本同时扫描 active/archive/retired，并在 Git common dir 原子保留编号。已 reservation 但尚未建立目录的编号不复用。该保留的作用域是同一 clone/worktree 集合；跨 clone 通过最新集成分支核对，取号后尽快提交首文档。
+脚本同时扫描 active/archive/retired 及 `ids/`，并在 Git common dir 原子保留编号、直接创建 `docs/changes/<type>-<id>-<short-desc>/`；**当仓库启用了 `docs/changes/ids/` 目录时，脚本会自动生成 `docs/changes/ids/<id>.md`（单行完整目录名 `<unit-dir>\n`），未启用 `docs/changes/ids/` 的项目不受任何影响**。仅需拿号而不建目录时可省略 `<short-desc>`。已 reservation 但尚未建立目录的编号不复用。该保留的作用域是同一 clone/worktree 集合；跨 clone 通过最新集成分支与 `docs/changes/ids/<id>.md` 核对，取号后尽快提交首文档（启用 `docs/changes/ids/` 时与对应 `docs/changes/ids/<id>.md` 一并提交）。
+
+### 唯一编号登记（可选，Git 冲突防重）
+
+项目在 `docs/changes/ids/` 维护与全局数字编号一一对应的登记文件 `docs/changes/ids/<id>.md`（内容为单行完整目录名，例如 `docs/changes/ids/676.md` 内写 `feat-676-chat-mention-picker`），即可把跨 clone / 并发 PR 的同数字碰撞（含同 type 与跨 type，如 `feat-676` 与 `refactor-676`）转化为 Git 原生 `add/add` 合并冲突，在合入目标分支时自动拦截，无需强制无关 PR 重跑全量 CI。
+
+- **自动联动**：启用 `docs/changes/ids/` 后，上述 `next_unit_id.py <type> <short-desc>` 一步自动生成目录与 `docs/changes/ids/<id>.md`，无需 Agent 额外手写登记文件；提交该 unit 时将 `docs/changes/<unit-dir>/` 与 `docs/changes/ids/<id>.md` 一并纳入提交。
+- **迁移稳定**：unit 在 `active` / `archive` / `retired` 之间 `git mv` 且目录名不变时，`docs/changes/ids/<id>.md` 无需修改；发布前若因撞号重命名，同步更新对应登记文件。
+- **兼容未接入项目**：未创建 `docs/changes/ids/` 目录的项目，`next_unit_id.py` 不会自动创建该目录，沿用既有无登记行为。
 
 首文档、设计和实现沿用上述分支规则及交付范围；首文档与设计只提交本 unit 文档，按授权推送。设计沿用已发布的 unit，不重新取号。推送遇到 non-fast-forward 时：
 

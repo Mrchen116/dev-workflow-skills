@@ -28,7 +28,7 @@ description: "实施已完成事前对齐的 Full 或 Bugfix lite change unit �
 
 改动适用[关键旅程录屏](../../docs/development/change-workflow.md#关键旅程录屏)时，在最终受审版本按[录屏方法](../product-journey-review/references/journey-recording.md)录制并自看一遍；之后的修复改变所录行为则重录受影响片段。录屏与说明随最终回复交给 owner，不写进 PR，不替代独立审查观察；只有客观限制可豁免，并写明原因与替代证据。
 
-默认完成目标分支 sync、证据有效性判断、delta 校正与 canonical 归并、项目要求的本地检查、完整 archive 与约定交付；使用远端评审时，在授权范围内创建 PR 或合并请求并等待适用的必需检查。未覆盖的契约校正由代码审查者补 corrected-delta，无 delta 不空跑。用户明确要求仅推送试验分支、暂不 PR 或提前 Draft 时遵循其交付范围；尚待用户试验的 unit 保持 active，不能宣称试验通过。
+默认完成目标分支 sync、证据有效性判断、delta 校正与 canonical 归并、项目要求的本地检查、完整 archive（目录名不变时既有 `docs/changes/ids/<id>.md` 无需修改；提交本 unit 时确认已纳入登记文件）与约定交付；使用远端评审时，在授权范围内创建 PR 或合并请求并等待适用的必需检查。未覆盖的契约校正由代码审查者补 corrected-delta，无 delta 不空跑。用户明确要求仅推送试验分支、暂不 PR 或提前 Draft 时遵循其交付范围；尚待用户试验的 unit 保持 active，不能宣称试验通过。
 
 按 [worktree 保留与清理规则](../../docs/development/change-workflow.md#pr-合入后的-worktree-清理) 保留或清理开发 worktree，并核实结果。验证结束按 [测试资源回收](../../docs/development/project.md#隔离运行与资源回收) 回收本轮资源并核实；例外保留须交代 owner 和回收触发。输出 head、验证、关键旅程录屏位置（或不适用依据）、worktree 保留/清理状态与剩余事项，有远端评审时附链接；不自动 merge。
 

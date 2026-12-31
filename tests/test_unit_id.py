@@ -1,6 +1,7 @@
 """Tests for the change-spec-author unit id allocator."""
 
 from concurrent.futures import ThreadPoolExecutor
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -136,3 +137,141 @@ def test_first_use_inside_project_and_legacy_reservation(tmp_path: Path) -> None
     assert result.stdout.strip() == "feat-18"
     assert (tmp_path / "docs/changes").is_dir()
     assert (legacy / "last-number").read_text().strip() == "18"
+
+
+def test_slug_mode_skips_ids_when_project_not_opted_in(tmp_path: Path) -> None:
+    changes_dir = tmp_path / "changes"
+    changes_dir.mkdir()
+    state_dir = tmp_path / "state"
+
+    res = subprocess.run(
+        [
+            sys.executable,
+            str(ALLOCATOR),
+            "feat",
+            "plain-project",
+            "--changes-dir",
+            str(changes_dir),
+            "--state-dir",
+            str(state_dir),
+            "--json",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    payload = json.loads(res.stdout)
+    assert payload["unit_id"] == "feat-1"
+    assert payload["unit_dir"] == "feat-1-plain-project"
+    assert payload["registry_path"] is None
+    assert (changes_dir / "feat-1-plain-project").is_dir()
+    assert not (changes_dir / "ids").exists()
+
+
+def test_slug_mode_auto_registers_global_number_and_blocks_cross_type_git_collision(
+    tmp_path: Path,
+) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-b", "main", "-q", str(repo)], check=True)
+    subprocess.run(
+        ["git", "-C", str(repo), "config", "user.email", "test@example.com"], check=True
+    )
+    subprocess.run(["git", "-C", str(repo), "config", "user.name", "Test"], check=True)
+    (repo / "docs/changes/ids").mkdir(parents=True)
+    (repo / "docs/changes/ids/10.md").write_text("feat-10-existing\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(repo), "add", "-A"], check=True)
+    subprocess.run(["git", "-C", str(repo), "commit", "-qm", "base"], check=True)
+
+    # Invalid slug fails without advancing counter or creating directories.
+    bad = subprocess.run(
+        [sys.executable, str(ALLOCATOR), "feat", "Bad_Slug"],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+    )
+    assert bad.returncode != 0
+    assert not (repo / ".git/nano-multiagent/change-unit-ids/last-number").exists()
+
+    # Two independent clones allocating from the same base (cross-type: feat-11 vs bugfix-11)
+    # both write docs/changes/ids/11.md and trigger Git add/add conflict on merge.
+    subprocess.run(["git", "-C", str(repo), "checkout", "-qb", "pr-a"], check=True)
+    res_a = subprocess.run(
+        [
+            sys.executable,
+            str(ALLOCATOR),
+            "feat",
+            "alpha",
+            "--state-dir",
+            str(tmp_path / "state-a"),
+        ],
+        cwd=repo,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert res_a.stdout.splitlines() == [
+        "feat-11-alpha",
+        "registered: docs/changes/ids/11.md",
+    ]
+    assert (repo / "docs/changes/ids/11.md").read_bytes() == b"feat-11-alpha\n"
+    (repo / "docs/changes/feat-11-alpha/spec.md").write_text("# a\n", encoding="utf-8")
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(repo),
+            "add",
+            "docs/changes/feat-11-alpha",
+            "docs/changes/ids/11.md",
+        ],
+        check=True,
+    )
+    subprocess.run(["git", "-C", str(repo), "commit", "-qm", "pr-a"], check=True)
+
+    subprocess.run(["git", "-C", str(repo), "checkout", "-q", "main"], check=True)
+    subprocess.run(["git", "-C", str(repo), "checkout", "-qb", "pr-b"], check=True)
+    res_b = subprocess.run(
+        [
+            sys.executable,
+            str(ALLOCATOR),
+            "bugfix",
+            "beta",
+            "--state-dir",
+            str(tmp_path / "state-b"),
+        ],
+        cwd=repo,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert res_b.stdout.splitlines() == [
+        "bugfix-11-beta",
+        "registered: docs/changes/ids/11.md",
+    ]
+    assert (repo / "docs/changes/ids/11.md").read_bytes() == b"bugfix-11-beta\n"
+    (repo / "docs/changes/bugfix-11-beta/fix.md").write_text("# b\n", encoding="utf-8")
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(repo),
+            "add",
+            "docs/changes/bugfix-11-beta",
+            "docs/changes/ids/11.md",
+        ],
+        check=True,
+    )
+    subprocess.run(["git", "-C", str(repo), "commit", "-qm", "pr-b"], check=True)
+
+    subprocess.run(["git", "-C", str(repo), "checkout", "-q", "main"], check=True)
+    subprocess.run(
+        ["git", "-C", str(repo), "merge", "--no-ff", "-q", "pr-a"], check=True
+    )
+    conflict = subprocess.run(
+        ["git", "-C", str(repo), "merge", "--no-ff", "pr-b"],
+        capture_output=True,
+        text=True,
+    )
+    assert conflict.returncode != 0
+    assert "docs/changes/ids/11.md" in (conflict.stdout + conflict.stderr)
