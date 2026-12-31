@@ -26,14 +26,18 @@ def test_spec_review_remains_optional() -> None:
     assert any("可选" in line or "按需" in line for line in storage_mentions)
 
 
-def test_independent_validation_blocks_inconclusive_and_preserves_live_runtime() -> None:
+def test_independent_validation_blocks_inconclusive_and_preserves_live_runtime() -> (
+    None
+):
     orchestrators = [
         "skills/change-orchestrator-simple/SKILL.md",
         "skills/change-orchestrator/SKILL.md",
     ]
     for rel in orchestrators:
         text = _read(rel)
-        assert "Blocked (Inconclusive)" in text, f"{rel} must require three-state verdict"
+        assert "Blocked (Inconclusive)" in text, (
+            f"{rel} must require three-state verdict"
+        )
         assert "禁止停服或删除临时运行目录" in text, (
             f"{rel} must forbid tearing down isolated runtime before independent review closes"
         )
@@ -84,7 +88,9 @@ def test_real_e2e_evidence_and_reviewer_precedence_contract() -> None:
     assert "优先级高于 caller 提示词格式" in context_review
 
     journey_review = _read("skills/product-journey-review/SKILL.md")
-    assert "不能以测试脚本直调内部 RPC / wire 接口替代真实模型端到端对话" in journey_review
+    assert (
+        "不能以测试脚本直调内部 RPC / wire 接口替代真实模型端到端对话" in journey_review
+    )
     assert "不能以宿主机直接起源码进程替代真实产物运行" in journey_review
     assert "优先级高于 caller 提示词格式" in journey_review
 
@@ -92,10 +98,14 @@ def test_real_e2e_evidence_and_reviewer_precedence_contract() -> None:
     assert "优先按本能力返回 `Blocked (Inconclusive)`" in frontend_review
 
     validation = _read("skills/change-orchestrator/references/validation.md")
-    assert "独立审查者必须优先服从能力 skill 返回 `Blocked (Inconclusive)`" in validation
+    assert (
+        "独立审查者必须优先服从能力 skill 返回 `Blocked (Inconclusive)`" in validation
+    )
 
     composition = _read("docs/development/skill-composition.md")
-    assert "独立审查者优先服从能力 skill 的 `Blocked (Inconclusive)` 约束" in composition
+    assert (
+        "独立审查者优先服从能力 skill 的 `Blocked (Inconclusive)` 约束" in composition
+    )
 
     context_eng = _read("docs/development/agent-context-engineering.md")
     assert "不能自我归类为“确定性装配”而以受控 stub 或单测投影豁免" in context_eng
@@ -109,9 +119,15 @@ def test_merge_review_is_reachable_from_delivery_and_later_handoffs():
     sources = [
         _ROOT / "docs/development/change-workflow.md",
         _ROOT / "skills/change-orchestrator/references/validation.md",
-        *(_ROOT / "skills" / name / "SKILL.md" for name in (
-            "dev-workflow", "change-orchestrator", "change-orchestrator-simple", "change-fast-close",
-        )),
+        *(
+            _ROOT / "skills" / name / "SKILL.md"
+            for name in (
+                "dev-workflow",
+                "change-orchestrator",
+                "change-orchestrator-simple",
+                "change-fast-close",
+            )
+        ),
     ]
     for source in [*sources, merge]:
         expected = review if source == merge else merge
@@ -129,3 +145,16 @@ def test_journey_recording_viewer_clarity_contract() -> None:
     assert "禁止直接 `locator.click()` 瞬移操作" in recording
     assert "2.5～4 秒" in recording
     assert "交付前自检（陌生观众视角）" in recording
+
+
+def test_unit_id_registry_guidance_is_aligned_and_opt_in() -> None:
+    storage = _read("docs/changes/README.md")
+    spec_author = _read("skills/change-spec-author/SKILL.md")
+    fast_close = _read("skills/change-fast-close/SKILL.md")
+
+    assert "docs/changes/ids/<id>.md" in storage
+    assert "未创建 `docs/changes/ids/` 目录的项目" in storage
+    assert "`<type> <short-desc>`" in spec_author
+    assert "docs/changes/ids/<id>.md" in spec_author
+    assert "`<type> <short-desc>`" in fast_close
+    assert "docs/changes/ids/<id>.md" in fast_close
